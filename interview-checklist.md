@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.Module1-The Chat Page is the users interface which with the users interact then next once the users enters the prompt at the user interface , the prompt goes to the server and then reuqest is received by the server ,then the server handler handels the request and then the request goes to gemini, gemini api is called and then gemini model answers the request, once the request is answered,answered traverses back in the order and the user finally sees the the answer of the prompt 
 2.
 3.
-4.
-5.
+4.Module1-So in this situation there are three attempts, first attempt is gemini api call normally ,second attempt is retry since first has failed with a short wait time and third attempt is longer wait than second attempt and it is the final attempt . If all the three attempts fail it raises gemini api error and then this error is displayed to the user interface by a friendly error message so the user doesnt know whats the actual error. 
+5.Module1-So only the users message and the system instructions are sent to gemini. The model uses fictional employee and financial data so that no data goes out to the model. About the api keys api keys are stored in the .env file, whereas the env example has the placeholders and does not contain the actual key but the datatype and the metadata about the keys . The env file is excluded from git and used only for authentication,not as part of the model's prompt.
 6.
-7.
-8.
+7.Module1-In this the prompt is broken down into tokens according to the model , once tokens are generated the input tokens, output which is generated in form of ouput tokens and retries ,response time are all conidered.The langsmith integration tracks the cost based on actual token usage which allows us to monitor both the cost and latency of each ai call.
+8.Module1- I implemented the call gemini with kiros asssistance along with that i reviewed the whole workflow and ensured that the implementation,workflow,requriements and agents rules and steerings rules are personalised according to me.Further committed the changes to git and the module-1 tag to mark the completed module.
