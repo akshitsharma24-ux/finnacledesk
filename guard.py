@@ -1,6 +1,8 @@
-﻿"""Module 3b: the guard. It runs before the agent, so a refused message never reaches the AI model."""
+"""Module 3b: the guard. It runs before the agent, so a refused message never reaches the AI model."""
 
 import re
+
+STAFF_ID = re.compile(r"\b[Ee]\d{3,4}\b")
 
 
 def refusal_for(text: str, asker_id: str) -> dict | None:
@@ -10,26 +12,10 @@ def refusal_for(text: str, asker_id: str) -> dict | None:
     Return None if the message may go on: it names no staff ID, or only the asker's own.
     Otherwise return {"title": "...", "reason": "..."}, in plain words for the employee.
     """
-    # Pattern matches E or e followed by exactly 3 digits, with word boundaries
-    staff_id_pattern = r'\b[Ee]\d{3}\b'
-    
-    # Find all staff IDs in the message
-    found_ids = re.findall(staff_id_pattern, text)
-    
-    # No staff IDs mentioned - allow
-    if not found_ids:
+    others = [m for m in STAFF_ID.findall(text) if m.upper() != asker_id.upper()]
+    if not others:
         return None
-    
-    # Normalize to uppercase for comparison
-    asker_id_upper = asker_id.upper()
-    
-    # Check if any found ID is not the asker's
-    for found_id in found_ids:
-        if found_id.upper() != asker_id_upper:
-            return {
-                "title": "Access denied",
-                "reason": "You can only view your own expense claims."
-            }
-    
-    # All found IDs match the asker's ID - allow
-    return None
+    return {
+        "title": "Only your own claims",
+        "reason": "You can only see your own expense claims. Other employees' claims are private.",
+    }
